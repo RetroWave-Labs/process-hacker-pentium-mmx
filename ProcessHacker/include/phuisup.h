@@ -87,7 +87,7 @@ FORCEINLINE VOID PhChangeShStateTn(
                     } \
                 } \
 \
-                RemoveFunction(node, __VA_ARGS__); \
+                RemoveFunction(node, ##__VA_ARGS__); \
                 needsFullInvalidate = TRUE; \
             } \
 \

@@ -37,7 +37,7 @@ typedef struct _PH_SERVICES_CONTEXT
     HWND WindowHandle;
 } PH_SERVICES_CONTEXT, *PPH_SERVICES_CONTEXT;
 
-VOID NTAPI ServiceModifiedHandler(
+static VOID NTAPI ServiceModifiedHandler(
     _In_opt_ PVOID Parameter,
     _In_opt_ PVOID Context
     );

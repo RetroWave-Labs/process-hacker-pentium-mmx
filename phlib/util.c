@@ -366,7 +366,7 @@ PPH_STRING PhGetWin32Message(
  *
  * \return The user's response.
  */
-INT PhShowMessage(
+INT __cdecl PhShowMessage(
     _In_ HWND hWnd,
     _In_ ULONG Type,
     _In_ PWSTR Format,

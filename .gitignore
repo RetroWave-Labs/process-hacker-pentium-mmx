@@ -103,6 +103,7 @@ Desktop.ini
 ##########################
 
 build/Installer/*.exe
+build/cmake-*/
 ProcessHacker/include/phapprev.h
 ProcessHacker/sdk/phapppub.h
 plugins-extra/

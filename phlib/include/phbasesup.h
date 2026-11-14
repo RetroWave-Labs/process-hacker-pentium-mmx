@@ -1133,7 +1133,7 @@ PhReferenceEmptyString(
 
 PHLIBAPI
 PPH_STRING
-NTAPI
+__cdecl
 PhConcatStrings(
     _In_ ULONG Count,
     ...
@@ -1175,7 +1175,7 @@ PhConcatStringRef3(
 
 PHLIBAPI
 PPH_STRING
-NTAPI
+__cdecl
 PhFormatString(
     _In_ _Printf_format_string_ PWSTR Format,
     ...
@@ -2045,7 +2045,7 @@ PhAppendCharStringBuilder2(
 
 PHLIBAPI
 VOID
-NTAPI
+__cdecl
 PhAppendFormatStringBuilder(
     _Inout_ PPH_STRING_BUILDER StringBuilder,
     _In_ _Printf_format_string_ PWSTR Format,
@@ -3341,7 +3341,7 @@ PhaDuplicateString(
     return PH_AUTO_T(PH_STRING, PhDuplicateString(String));
 }
 
-FORCEINLINE
+static __inline __cdecl
 PPH_STRING
 PhaConcatStrings(
     _In_ ULONG Count,
@@ -3365,7 +3365,7 @@ PhaConcatStrings2(
     return PH_AUTO_T(PH_STRING, PhConcatStrings2(String1, String2));
 }
 
-FORCEINLINE
+static __inline __cdecl
 PPH_STRING
 PhaFormatString(
     _In_ _Printf_format_string_ PWSTR Format,

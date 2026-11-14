@@ -42,11 +42,11 @@ typedef struct _STRING_TABLE_ENTRY
     ULONG_PTR Count;
 } STRING_TABLE_ENTRY, *PSTRING_TABLE_ENTRY;
 
-BOOL ConsoleHandlerRoutine(
+static BOOL ConsoleHandlerRoutine(
     _In_ DWORD dwCtrlType
     );
 
-VOID PhpPrintHashtableStatistics(
+static VOID PhpPrintHashtableStatistics(
     _In_ PPH_HASHTABLE Hashtable
     );
 
@@ -235,7 +235,7 @@ static VOID PhpDumpObjectInfo(
     object = PhObjectHeaderToObject(ObjectHeader);
     objectType = PhGetObjectType(object);
 
-    __try
+    PH_TRY
     {
         wprintf(L"Type: %s\n", objectType->Name);
         wprintf(L"Reference count: %d\n", ObjectHeader->RefCount);
@@ -262,10 +262,11 @@ static VOID PhpDumpObjectInfo(
             PhpPrintHashtableStatistics((PPH_HASHTABLE)object);
         }
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
         wprintf(L"Error.\n");
     }
+    PH_END_EXCEPT
 }
 
 static VOID PhpPrintHashtableStatistics(
@@ -888,7 +889,7 @@ NTSTATUS PhpDebugConsoleThreadStart(
 #ifdef DEBUG
             wprintf(L"Object small free list count: %u\n", PhObjectSmallFreeList.Count);
             wprintf(L"Statistics:\n");
-#define PRINT_STATISTIC(Name) wprintf(L#Name L": %u\n", PhLibStatisticsBlock.Name);
+#define PRINT_STATISTIC(Name) wprintf(PH_WIDEN(#Name) L": %u\n", PhLibStatisticsBlock.Name);
 
             PRINT_STATISTIC(BaseThreadsCreated);
             PRINT_STATISTIC(BaseThreadsCreateFailed);
@@ -1005,19 +1006,20 @@ NTSTATUS PhpDebugConsoleThreadStart(
                 ULONG i;
 
                 // The address may not be valid.
-                __try
+                PH_TRY
                 {
                     memcpy(stackBackTrace, objectHeader->StackBackTrace, 16 * sizeof(PVOID));
                 }
-                __except (EXCEPTION_EXECUTE_HANDLER)
+                PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
                 {
                     PPH_STRING message;
 
-                    message = PH_AUTO(PhGetNtMessage(GetExceptionCode()));
+                    message = PH_AUTO(PhGetNtMessage(PH_EXCEPTION_CODE()));
                     wprintf(L"Error: %s\n", PhGetString(message));
 
                     goto EndCommand;
                 }
+                PH_END_EXCEPT
 
                 for (i = 0; i < 16; i++)
                 {
@@ -1203,7 +1205,7 @@ NTSTATUS PhpDebugConsoleThreadStart(
                 PPH_AUTO_POOL userAutoPool = (PPH_AUTO_POOL)address;
                 ULONG i;
 
-                __try
+                PH_TRY
                 {
                     wprintf(L"Static count: %u\n", userAutoPool->StaticCount);
                     wprintf(L"Dynamic count: %u\n", userAutoPool->DynamicCount);
@@ -1219,10 +1221,11 @@ NTSTATUS PhpDebugConsoleThreadStart(
                     for (i = 0; i < userAutoPool->DynamicCount; i++)
                         PhpPrintObjectInfo(PhObjectToObjectHeader(userAutoPool->DynamicObjects[i]), 0);
                 }
-                __except (EXCEPTION_EXECUTE_HANDLER)
+                PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
                 {
                     goto EndCommand;
                 }
+                PH_END_EXCEPT
             }
         }
         else if (PhEqualStringZ(command, L"threads", TRUE))
@@ -1639,15 +1642,16 @@ NTSTATUS PhpDebugConsoleThreadStart(
                     if (blockSize > numberOfBytes)
                         blockSize = numberOfBytes;
 
-                    __try
+                    PH_TRY
                     {
                         memcpy(buffer, address, blockSize);
                     }
-                    __except (EXCEPTION_EXECUTE_HANDLER)
+                    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
                     {
                         wprintf(L"Error reading address near %Ix.\n", (ULONG_PTR)address);
                         goto EndCommand;
                     }
+                    PH_END_EXCEPT
 
                     // Print hex dump
                     for (i = 0; i < blockSize; i++)

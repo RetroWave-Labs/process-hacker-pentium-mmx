@@ -25,15 +25,15 @@
 #include <filestream.h>
 #include <symprv.h>
 
-BOOLEAN PhInitializeSystem(
+static BOOLEAN PhInitializeSystem(
     _In_ ULONG Flags
     );
 
-VOID PhInitializeSystemInformation(
+static VOID PhInitializeSystemInformation(
     VOID
     );
 
-VOID PhInitializeWindowsVersion(
+static VOID PhInitializeWindowsVersion(
     VOID
     );
 

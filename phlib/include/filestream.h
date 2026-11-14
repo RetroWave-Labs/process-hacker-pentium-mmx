@@ -190,7 +190,7 @@ PhWriteStringFormatAsUtf8FileStream_V(
 
 PHLIBAPI
 NTSTATUS
-NTAPI
+__cdecl
 PhWriteStringFormatAsUtf8FileStream(
     _Inout_ PPH_FILE_STREAM FileStream,
     _In_ _Printf_format_string_ PWSTR Format,

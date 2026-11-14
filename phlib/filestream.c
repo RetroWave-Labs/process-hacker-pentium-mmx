@@ -862,7 +862,7 @@ NTSTATUS PhWriteStringFormatAsUtf8FileStream_V(
     return status;
 }
 
-NTSTATUS PhWriteStringFormatAsUtf8FileStream(
+NTSTATUS __cdecl PhWriteStringFormatAsUtf8FileStream(
     _Inout_ PPH_FILE_STREAM FileStream,
     _In_ _Printf_format_string_ PWSTR Format,
     ...

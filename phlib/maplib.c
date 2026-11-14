@@ -57,7 +57,7 @@ NTSTATUS PhInitializeMappedArchive(
     MappedArchive->ViewBase = ViewBase;
     MappedArchive->Size = Size;
 
-    __try
+    PH_TRY
     {
         // Verify the file signature.
 
@@ -66,10 +66,11 @@ NTSTATUS PhInitializeMappedArchive(
         if (memcmp(start, IMAGE_ARCHIVE_START, IMAGE_ARCHIVE_START_SIZE) != 0)
             PhRaiseStatus(STATUS_INVALID_IMAGE_FORMAT);
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     // Get the members.
     // Note: the names are checked.
@@ -226,14 +227,15 @@ NTSTATUS PhpGetMappedArchiveMemberFromHeader(
     if ((ULONG_PTR)Header >= (ULONG_PTR)MappedArchive->ViewBase + MappedArchive->Size)
         return STATUS_NO_MORE_ENTRIES;
 
-    __try
+    PH_TRY
     {
         PhpMappedArchiveProbe(MappedArchive, Header, sizeof(IMAGE_ARCHIVE_MEMBER_HEADER));
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     Member->MappedArchive = MappedArchive;
     Member->Header = Header;
@@ -257,14 +259,15 @@ NTSTATUS PhpGetMappedArchiveMemberFromHeader(
 
     Member->Size = (ULONG)size;
 
-    __try
+    PH_TRY
     {
         PhpMappedArchiveProbe(MappedArchive, Member->Data, Member->Size);
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     // Parse the name.
 

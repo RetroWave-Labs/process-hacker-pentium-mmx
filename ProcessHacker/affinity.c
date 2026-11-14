@@ -39,7 +39,7 @@ typedef struct _AFFINITY_DIALOG_CONTEXT
     ULONG_PTR NewAffinityMask;
 } AFFINITY_DIALOG_CONTEXT, *PAFFINITY_DIALOG_CONTEXT;
 
-INT_PTR CALLBACK PhpProcessAffinityDlgProc(
+static INT_PTR CALLBACK PhpProcessAffinityDlgProc(
     _In_ HWND hwndDlg,
     _In_ UINT uMsg,
     _In_ WPARAM wParam,

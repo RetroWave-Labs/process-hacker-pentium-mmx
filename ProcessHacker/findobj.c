@@ -58,14 +58,14 @@ typedef struct _PHP_OBJECT_SEARCH_RESULT
     SYSTEM_HANDLE_TABLE_ENTRY_INFO_EX Info;
 } PHP_OBJECT_SEARCH_RESULT, *PPHP_OBJECT_SEARCH_RESULT;
 
-INT_PTR CALLBACK PhpFindObjectsDlgProc(
+static INT_PTR CALLBACK PhpFindObjectsDlgProc(
     _In_ HWND hwndDlg,
     _In_ UINT uMsg,
     _In_ WPARAM wParam,
     _In_ LPARAM lParam
     );
 
-NTSTATUS PhpFindObjectsThreadStart(
+static NTSTATUS PhpFindObjectsThreadStart(
     _In_ PVOID Parameter
     );
 

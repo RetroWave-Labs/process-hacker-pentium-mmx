@@ -70,25 +70,25 @@ VOID PhpAnalyzeWaitPassive(
     _In_ HANDLE ThreadId
     );
 
-BOOLEAN NTAPI PhpWalkThreadStackAnalyzeCallback(
+static BOOLEAN NTAPI PhpWalkThreadStackAnalyzeCallback(
     _In_ PPH_THREAD_STACK_FRAME StackFrame,
     _In_opt_ PVOID Context
     );
 
-VOID PhpAnalyzeWaitFallbacks(
+static VOID PhpAnalyzeWaitFallbacks(
     _In_ PANALYZE_WAIT_CONTEXT Context
     );
 
-VOID PhpInitializeServiceNumbers(
+static VOID PhpInitializeServiceNumbers(
     VOID
     );
 
-PPH_STRING PhpaGetHandleString(
+static PPH_STRING PhpaGetHandleString(
     _In_ HANDLE ProcessHandle,
     _In_ HANDLE Handle
     );
 
-VOID PhpGetWfmoInformation(
+static VOID PhpGetWfmoInformation(
     _In_ HANDLE ProcessHandle,
     _In_ BOOLEAN IsWow64,
     _In_ ULONG NumberOfHandles,
@@ -98,11 +98,11 @@ VOID PhpGetWfmoInformation(
     _Inout_ PPH_STRING_BUILDER StringBuilder
     );
 
-PPH_STRING PhpaGetSendMessageReceiver(
+static PPH_STRING PhpaGetSendMessageReceiver(
     _In_ HANDLE ThreadId
     );
 
-PPH_STRING PhpaGetAlpcInformation(
+static PPH_STRING PhpaGetAlpcInformation(
     _In_ HANDLE ThreadId
     );
 

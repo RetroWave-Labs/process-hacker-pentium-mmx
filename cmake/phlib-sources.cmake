@@ -1,0 +1,47 @@
+# Copyright (C) 2026 Gianluigi Tiesi <sherpya@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+set(PHLIB_SOURCES
+    phlib/apiimport.c
+    phlib/avltree.c
+    phlib/basesup.c
+    phlib/circbuf.c
+    phlib/colorbox.c
+    phlib/cpysave.c
+    phlib/data.c
+    phlib/dspick.c
+    phlib/emenu.c
+    phlib/error.c
+    phlib/extlv.c
+    phlib/fastlock.c
+    phlib/filepool.c
+    phlib/format.c
+    phlib/global.c
+    phlib/graph.c
+    phlib/guisup.c
+    phlib/handle.c
+    phlib/hexedit.c
+    phlib/hndlinfo.c
+    phlib/icotobmp.c
+    phlib/filestream.c
+    phlib/kph.c
+    phlib/kphdata.c
+    phlib/lsasup.c
+    phlib/mapimg.c
+    phlib/maplib.c
+    phlib/md5.c
+    phlib/native.c
+    phlib/provider.c
+    phlib/queuedlock.c
+    phlib/ref.c
+    phlib/secdata.c
+    phlib/secedit.c
+    phlib/sha.c
+    phlib/util.c
+    phlib/svcsup.c
+    phlib/symprv.c
+    phlib/sync.c
+    phlib/treenew.c
+    phlib/verify.c
+    phlib/workqueue.c
+)

@@ -1,7 +1,9 @@
 ## Building
-Process Hacker must be built using a Microsoft C compiler. Do not attempt to use any other compiler or be prepared to spend a long time trying to fix things. The only tested IDE is Visual Studio 2015.
 
-The Windows SDK 10 must be installed. To create a XP-compatible driver, KProcessHacker must be built using WDK v7, not the latest WDK.
+The original solution uses Visual Studio 2015 and Windows SDK 10. See the
+[README](README.md) for the CMake/MinGW Pentium MMX build, verification and
+Windows XP installer instructions. The original projects remain available for
+plugins, auxiliary tools and the kernel driver.
 
 ## Conventions
 

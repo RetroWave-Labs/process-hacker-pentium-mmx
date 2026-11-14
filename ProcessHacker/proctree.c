@@ -58,11 +58,11 @@ VOID PhpRemoveProcessNode(
     _In_ PPH_PROCESS_NODE ProcessNode
     );
 
-VOID PhpUpdateNeedCyclesInformation(
+static VOID PhpUpdateNeedCyclesInformation(
     VOID
     );
 
-VOID PhpUpdateProcessNodeCycles(
+static VOID PhpUpdateProcessNodeCycles(
     _Inout_ PPH_PROCESS_NODE ProcessNode
     );
 

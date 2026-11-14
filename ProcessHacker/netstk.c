@@ -32,7 +32,7 @@ typedef struct NETWORK_STACK_CONTEXT
     HANDLE LoadingProcessId;
 } NETWORK_STACK_CONTEXT, *PNETWORK_STACK_CONTEXT;
 
-INT_PTR CALLBACK PhpNetworkStackDlgProc(
+static INT_PTR CALLBACK PhpNetworkStackDlgProc(
     _In_ HWND hwndDlg,
     _In_ UINT uMsg,
     _In_ WPARAM wParam,

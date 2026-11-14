@@ -87,7 +87,7 @@ VOID PhSetDesktopWinStaAccess(
     VOID
     );
 
-VOID PhpSplitUserName(
+static VOID PhpSplitUserName(
     _In_ PWSTR UserName,
     _Out_ PPH_STRING *DomainPart,
     _Out_ PPH_STRING *UserPart

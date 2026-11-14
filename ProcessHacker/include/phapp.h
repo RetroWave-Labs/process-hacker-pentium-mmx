@@ -8,6 +8,11 @@
 #endif
 
 #include <ph.h>
+#include <verify.h>
+#ifdef __MINGW32__
+#include <dbghelp.h>
+#endif
+#include <symprv.h>
 #include <guisup.h>
 #include <provider.h>
 #include <filestream.h>

@@ -1000,14 +1000,15 @@ PPH_HANDLE_TABLE_ENTRY PhpCreateHandleTableLevel0(
     ULONG i;
 
 #ifdef PH_HANDLE_TABLE_SAFE
-    __try
+    PH_TRY
     {
         table = PhAllocateFromFreeList(&PhHandleTableLevel0FreeList);
     }
-    __except (SIMPLE_EXCEPTION_FILTER(GetExceptionCode() == STATUS_NO_MEMORY))
+    PH_EXCEPT (SIMPLE_EXCEPTION_FILTER(PH_EXCEPTION_CODE() == STATUS_NO_MEMORY))
     {
         return NULL;
     }
+    PH_END_EXCEPT
 #else
     table = PhAllocateFromFreeList(&PhHandleTableLevel0FreeList);
 #endif
@@ -1045,14 +1046,15 @@ PPH_HANDLE_TABLE_ENTRY *PhpCreateHandleTableLevel1(
     PPH_HANDLE_TABLE_ENTRY *table;
 
 #ifdef PH_HANDLE_TABLE_SAFE
-    __try
+    PH_TRY
     {
         table = PhAllocateFromFreeList(&PhHandleTableLevel1FreeList);
     }
-    __except (SIMPLE_EXCEPTION_FILTER(GetExceptionCode() == STATUS_NO_MEMORY))
+    PH_EXCEPT (SIMPLE_EXCEPTION_FILTER(PH_EXCEPTION_CODE() == STATUS_NO_MEMORY))
     {
         return NULL;
     }
+    PH_END_EXCEPT
 #else
     table = PhAllocateFromFreeList(&PhHandleTableLevel1FreeList);
 #endif

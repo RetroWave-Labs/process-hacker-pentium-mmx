@@ -31,7 +31,7 @@ typedef struct _MEMORY_PROTECT_CONTEXT
     PPH_MEMORY_ITEM MemoryItem;
 } MEMORY_PROTECT_CONTEXT, *PMEMORY_PROTECT_CONTEXT;
 
-INT_PTR CALLBACK PhpMemoryProtectDlgProc(
+static INT_PTR CALLBACK PhpMemoryProtectDlgProc(
     _In_ HWND hwndDlg,
     _In_ UINT uMsg,
     _In_ WPARAM wParam,

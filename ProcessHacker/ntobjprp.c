@@ -30,7 +30,7 @@ typedef struct _COMMON_PAGE_CONTEXT
     PVOID Context;
 } COMMON_PAGE_CONTEXT, *PCOMMON_PAGE_CONTEXT;
 
-HPROPSHEETPAGE PhpCommonCreatePage(
+static HPROPSHEETPAGE PhpCommonCreatePage(
     _In_ PPH_OPEN_OBJECT OpenObject,
     _In_opt_ PVOID Context,
     _In_ PWSTR Template,

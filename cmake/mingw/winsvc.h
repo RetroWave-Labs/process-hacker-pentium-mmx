@@ -1,0 +1,33 @@
+/*
+ * Copyright (C) 2026 Gianluigi Tiesi <sherpya@gmail.com>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+#ifndef PH_MINGW_WINSVC_H
+#define PH_MINGW_WINSVC_H
+#include_next <winsvc.h>
+typedef LPSERVICE_REQUIRED_PRIVILEGES_INFOW LPSERVICE_REQUIRED_PRIVILEGES_INFO;
+typedef struct _SERVICE_TRIGGER_SPECIFIC_DATA_ITEM {
+    DWORD dwDataType;
+    DWORD cbData;
+    PBYTE pData;
+} SERVICE_TRIGGER_SPECIFIC_DATA_ITEM, *PSERVICE_TRIGGER_SPECIFIC_DATA_ITEM;
+typedef struct _SERVICE_TRIGGER {
+    DWORD dwTriggerType;
+    DWORD dwAction;
+    GUID *pTriggerSubtype;
+    DWORD cDataItems;
+    PSERVICE_TRIGGER_SPECIFIC_DATA_ITEM pDataItems;
+} SERVICE_TRIGGER, *PSERVICE_TRIGGER;
+typedef struct _SERVICE_TRIGGER_INFO {
+    DWORD cTriggers;
+    PSERVICE_TRIGGER pTriggers;
+    PBYTE pReserved;
+} SERVICE_TRIGGER_INFO, *PSERVICE_TRIGGER_INFO;
+typedef struct _SERVICE_LAUNCH_PROTECTED_INFO {
+    DWORD dwLaunchProtected;
+} SERVICE_LAUNCH_PROTECTED_INFO, *PSERVICE_LAUNCH_PROTECTED_INFO;
+#ifndef ERROR_SERVICE_NOTIFY_CLIENT_LAGGING
+#define ERROR_SERVICE_NOTIFY_CLIENT_LAGGING 1294L
+#endif
+#endif

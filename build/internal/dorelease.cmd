@@ -32,7 +32,7 @@ for %%a in (
     COPYRIGHT.txt
     LICENSE.txt
 ) do copy %1\%%a %2\bin\%%a
-copy %1\README.md %2\bin\README.txt
+copy %1\README.original.md %2\bin\README.txt
 
 if "%SIGN%" == "1" (
     call %1\build\internal\sign.cmd %1\bin\Release32\ProcessHacker.exe

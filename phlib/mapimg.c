@@ -56,14 +56,15 @@ NTSTATUS PhInitializeMappedImage(
 
     dosHeader = (PIMAGE_DOS_HEADER)ViewBase;
 
-    __try
+    PH_TRY
     {
         PhpMappedImageProbe(MappedImage, dosHeader, sizeof(IMAGE_DOS_HEADER));
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     // Check the initial MZ.
 
@@ -81,7 +82,7 @@ NTSTATUS PhInitializeMappedImage(
 
     MappedImage->NtHeaders = (PIMAGE_NT_HEADERS)PTR_ADD_OFFSET(ViewBase, ntHeadersOffset);
 
-    __try
+    PH_TRY
     {
         PhpMappedImageProbe(
             MappedImage,
@@ -96,10 +97,11 @@ NTSTATUS PhInitializeMappedImage(
             MappedImage->NtHeaders->FileHeader.NumberOfSections * sizeof(IMAGE_SECTION_HEADER)
             );
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     // Check the signature and verify the magic.
 
@@ -374,7 +376,7 @@ NTSTATUS PhGetMappedImageDataEntry(
     return STATUS_SUCCESS;
 }
 
-FORCEINLINE NTSTATUS PhpGetMappedImageLoadConfig(
+NTSTATUS PhpGetMappedImageLoadConfig(
     _In_ PPH_MAPPED_IMAGE MappedImage,
     _In_ USHORT Magic,
     _In_ ULONG ProbeLength,
@@ -398,14 +400,15 @@ FORCEINLINE NTSTATUS PhpGetMappedImageLoadConfig(
     if (!loadConfig)
         return STATUS_INVALID_PARAMETER;
 
-    __try
+    PH_TRY
     {
         PhpMappedImageProbe(MappedImage, loadConfig, ProbeLength);
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     *LoadConfig = loadConfig;
 
@@ -572,14 +575,15 @@ NTSTATUS PhGetMappedImageExports(
     if (!exportDirectory)
         return STATUS_INVALID_PARAMETER;
 
-    __try
+    PH_TRY
     {
         PhpMappedImageProbe(MappedImage, exportDirectory, sizeof(IMAGE_EXPORT_DIRECTORY));
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     Exports->ExportDirectory = exportDirectory;
     Exports->NumberOfEntries = exportDirectory->NumberOfFunctions;
@@ -609,7 +613,7 @@ NTSTATUS PhGetMappedImageExports(
         )
         return STATUS_INVALID_PARAMETER;
 
-    __try
+    PH_TRY
     {
         PhpMappedImageProbe(
             MappedImage,
@@ -627,10 +631,11 @@ NTSTATUS PhGetMappedImageExports(
             exportDirectory->NumberOfFunctions * sizeof(USHORT)
             );
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     // The ordinal and name tables are parallel.
     // Getting an index into the name table (e.g. by doing a binary
@@ -866,7 +871,7 @@ NTSTATUS PhGetMappedImageImports(
 
     i = 0;
 
-    __try
+    PH_TRY
     {
         while (TRUE)
         {
@@ -879,10 +884,11 @@ NTSTATUS PhGetMappedImageImports(
             i++;
         }
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     Imports->NumberOfDlls = i;
 
@@ -970,7 +976,7 @@ NTSTATUS PhGetMappedImageImportDll(
 
         entry = (PULONG)ImportDll->LookupTable;
 
-        __try
+        PH_TRY
         {
             while (TRUE)
             {
@@ -987,10 +993,11 @@ NTSTATUS PhGetMappedImageImportDll(
                 i++;
             }
         }
-        __except (EXCEPTION_EXECUTE_HANDLER)
+        PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
         {
-            return GetExceptionCode();
+            PH_SEH_RETURN(PH_EXCEPTION_CODE());
         }
+        PH_END_EXCEPT
     }
     else if (ImportDll->MappedImage->Magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC)
     {
@@ -998,7 +1005,7 @@ NTSTATUS PhGetMappedImageImportDll(
 
         entry = (PULONG64)ImportDll->LookupTable;
 
-        __try
+        PH_TRY
         {
             while (TRUE)
             {
@@ -1015,10 +1022,11 @@ NTSTATUS PhGetMappedImageImportDll(
                 i++;
             }
         }
-        __except (EXCEPTION_EXECUTE_HANDLER)
+        PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
         {
-            return GetExceptionCode();
+            PH_SEH_RETURN(PH_EXCEPTION_CODE());
         }
+        PH_END_EXCEPT
     }
     else
     {
@@ -1095,7 +1103,7 @@ NTSTATUS PhGetMappedImageImportEntry(
     if (!importByName)
         return STATUS_INVALID_PARAMETER;
 
-    __try
+    PH_TRY
     {
         PhpMappedImageProbe(
             ImportDll->MappedImage,
@@ -1103,10 +1111,11 @@ NTSTATUS PhGetMappedImageImportEntry(
             sizeof(IMAGE_IMPORT_BY_NAME)
             );
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     Entry->Name = (PSTR)importByName->Name;
     Entry->NameHint = importByName->Hint;
@@ -1153,7 +1162,7 @@ NTSTATUS PhGetMappedImageDelayImports(
 
     i = 0;
 
-    __try
+    PH_TRY
     {
         while (TRUE)
         {
@@ -1166,10 +1175,11 @@ NTSTATUS PhGetMappedImageDelayImports(
             i++;
         }
     }
-    __except (EXCEPTION_EXECUTE_HANDLER)
+    PH_EXCEPT (EXCEPTION_EXECUTE_HANDLER)
     {
-        return GetExceptionCode();
+        PH_SEH_RETURN(PH_EXCEPTION_CODE());
     }
+    PH_END_EXCEPT
 
     Imports->NumberOfDlls = i;
 

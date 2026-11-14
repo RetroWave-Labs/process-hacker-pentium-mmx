@@ -233,7 +233,7 @@ VOID PhUpdateCachedSettings(
     VOID
     )
 {
-#define UPDATE_INTEGER_CS(Name) (PhCs##Name = PhGetIntegerSetting(L#Name))
+#define UPDATE_INTEGER_CS(Name) (PhCs##Name = PhGetIntegerSetting(PH_WIDEN(#Name)))
 
     UPDATE_INTEGER_CS(CollapseServicesOnStart);
     UPDATE_INTEGER_CS(ForceNoParent);

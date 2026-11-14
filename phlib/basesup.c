@@ -507,6 +507,7 @@ SIZE_T PhCountStringZ(
     _In_ PWSTR String
     )
 {
+#ifndef PH_NO_SIMD
     if (PhpVectorLevel >= PH_VECTOR_LEVEL_SSE2)
     {
         PWSTR p;
@@ -545,6 +546,7 @@ SIZE_T PhCountStringZ(
         }
     }
     else
+#endif
     {
         return wcslen(String);
     }
@@ -1184,6 +1186,7 @@ BOOLEAN PhEqualStringRef(
     s1 = String1->Buffer;
     s2 = String2->Buffer;
 
+#ifndef PH_NO_SIMD
     if (PhpVectorLevel >= PH_VECTOR_LEVEL_SSE2)
     {
         length = l1 / 16;
@@ -1223,6 +1226,7 @@ BOOLEAN PhEqualStringRef(
         l1 = (l1 & 15) / sizeof(WCHAR);
     }
     else
+#endif
     {
         length = l1 / sizeof(ULONG_PTR);
 
@@ -1320,6 +1324,7 @@ ULONG_PTR PhFindCharInStringRef(
 
     if (!IgnoreCase)
     {
+#ifndef PH_NO_SIMD
         if (PhpVectorLevel >= PH_VECTOR_LEVEL_SSE2)
         {
             SIZE_T length16;
@@ -1349,6 +1354,7 @@ ULONG_PTR PhFindCharInStringRef(
                 } while (--length16 != 0);
             }
         }
+#endif
 
         if (length != 0)
         {
@@ -1406,6 +1412,7 @@ ULONG_PTR PhFindLastCharInStringRef(
 
     if (!IgnoreCase)
     {
+#ifndef PH_NO_SIMD
         if (PhpVectorLevel >= PH_VECTOR_LEVEL_SSE2)
         {
             SIZE_T length16;
@@ -1438,6 +1445,7 @@ ULONG_PTR PhFindLastCharInStringRef(
                 buffer += 16 / sizeof(WCHAR);
             }
         }
+#endif
 
         if (length != 0)
         {
@@ -2157,7 +2165,7 @@ PPH_STRING PhReferenceEmptyString(
  *
  * \param Count The number of strings to concatenate.
  */
-PPH_STRING PhConcatStrings(
+PPH_STRING __cdecl PhConcatStrings(
     _In_ ULONG Count,
     ...
     )
@@ -2325,7 +2333,7 @@ PPH_STRING PhConcatStringRef3(
  *
  * \param Format The format-control string.
  */
-PPH_STRING PhFormatString(
+PPH_STRING __cdecl PhFormatString(
     _In_ _Printf_format_string_ PWSTR Format,
     ...
     )
@@ -3570,7 +3578,7 @@ VOID PhAppendCharStringBuilder2(
  * \param StringBuilder A string builder object.
  * \param Format The format-control string.
  */
-VOID PhAppendFormatStringBuilder(
+VOID __cdecl PhAppendFormatStringBuilder(
     _Inout_ PPH_STRING_BUILDER StringBuilder,
     _In_ _Printf_format_string_ PWSTR Format,
     ...
@@ -5828,10 +5836,12 @@ VOID PhFillMemoryUlong(
     _In_ SIZE_T Count
     )
 {
+#ifndef PH_NO_SIMD
     __m128i pattern;
     SIZE_T count;
 
     if (PhpVectorLevel < PH_VECTOR_LEVEL_SSE2)
+#endif
     {
         if (Count != 0)
         {
@@ -5844,6 +5854,7 @@ VOID PhFillMemoryUlong(
         return;
     }
 
+#ifndef PH_NO_SIMD
     if ((ULONG_PTR)Memory & 0xf)
     {
         switch ((ULONG_PTR)Memory & 0xf)
@@ -5896,6 +5907,7 @@ VOID PhFillMemoryUlong(
         *Memory++ = Value;
         break;
     }
+#endif
 }
 
 /**
@@ -5911,10 +5923,12 @@ VOID PhDivideSinglesBySingle(
     _In_ SIZE_T Count
     )
 {
+#ifndef PH_NO_SIMD
     PFLOAT endA;
     __m128 b;
 
     if (PhpVectorLevel < PH_VECTOR_LEVEL_SSE2)
+#endif
     {
         while (Count--)
             *A++ /= B;
@@ -5922,6 +5936,7 @@ VOID PhDivideSinglesBySingle(
         return;
     }
 
+#ifndef PH_NO_SIMD
     if ((ULONG_PTR)A & 0xf)
     {
         switch ((ULONG_PTR)A & 0xf)
@@ -5980,4 +5995,5 @@ VOID PhDivideSinglesBySingle(
         *A++ /= B;
         break;
     }
+#endif
 }

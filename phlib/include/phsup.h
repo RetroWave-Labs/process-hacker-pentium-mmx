@@ -7,6 +7,12 @@
 #include <wchar.h>
 #include <assert.h>
 #include <stdio.h>
+#include <phseh.h>
+
+#ifndef PH_WIDEN
+#define PH_WIDEN_(x) L##x
+#define PH_WIDEN(x) PH_WIDEN_(x)
+#endif
 
 // Memory
 
@@ -251,7 +257,7 @@ void *_InterlockedCompareExchangePointer(
     );
 #endif
 
-#if (_MSC_VER < 1900)
+#if defined(_MSC_VER) && (_MSC_VER < 1900)
 #ifndef _InterlockedExchangePointer
 FORCEINLINE void *_InterlockedExchangePointer(
     void *volatile *Destination,

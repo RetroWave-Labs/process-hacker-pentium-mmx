@@ -47,25 +47,25 @@
 #include <shellapi.h>
 #include <windowsx.h>
 
-INT_PTR CALLBACK PhpHiddenProcessesDlgProc(
+static INT_PTR CALLBACK PhpHiddenProcessesDlgProc(
     _In_ HWND hwndDlg,
     _In_ UINT uMsg,
     _In_ WPARAM wParam,
     _In_ LPARAM lParam
     );
 
-COLORREF NTAPI PhpHiddenProcessesColorFunction(
+static COLORREF NTAPI PhpHiddenProcessesColorFunction(
     _In_ INT Index,
     _In_ PVOID Param,
     _In_opt_ PVOID Context
     );
 
-BOOLEAN NTAPI PhpHiddenProcessesCallback(
+static BOOLEAN NTAPI PhpHiddenProcessesCallback(
     _In_ PPH_HIDDEN_PROCESS_ENTRY Process,
     _In_opt_ PVOID Context
     );
 
-PPH_PROCESS_ITEM PhpCreateProcessItemForHiddenProcess(
+static PPH_PROCESS_ITEM PhpCreateProcessItemForHiddenProcess(
     _In_ PPH_HIDDEN_PROCESS_ENTRY Entry
     );
 

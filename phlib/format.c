@@ -45,8 +45,10 @@ extern ULONG PhMaxSizeUnit;
 
 // Internal CRT routine needed for floating-point conversion
 
+#ifndef __MINGW32__
 errno_t __cdecl _cfltcvt_l(double *arg, char *buffer, size_t sizeInBytes,
     int format, int precision, int caps, _locale_t plocinfo);
+#endif
 
 // Keep in sync with PhSizeUnitNames
 static PH_STRINGREF PhpSizeUnitNamesCounted[7] =
@@ -64,6 +66,29 @@ static PH_INITONCE PhpFormatInitOnce = PH_INITONCE_INIT;
 static WCHAR PhpFormatDecimalSeparator = '.';
 static WCHAR PhpFormatThousandSeparator = ',';
 static _locale_t PhpFormatUserLocale = NULL;
+
+#ifdef __MINGW32__
+/* XP's msvcrt has neither _cfltcvt_l nor per-thread locale objects.
+ * MinGW's formatter is linked statically; apply the UI decimal separator here. */
+static errno_t __cdecl _cfltcvt_l(double *arg, char *buffer, size_t sizeInBytes,
+    int format, int precision, int caps, _locale_t plocinfo)
+{
+    char specifier[] = "%.*f";
+    int length;
+    char *p;
+
+    specifier[3] = caps ? (char)(format - 'a' + 'A') : (char)format;
+    length = __mingw_snprintf(buffer, sizeInBytes, specifier, precision, *arg);
+    if (length < 0 || (size_t)length >= sizeInBytes)
+    {
+        if (sizeInBytes) buffer[0] = 0;
+        return ERANGE;
+    }
+    for (p = buffer; *p; p++)
+        if (*p == '.') *p = (char)PhpFormatDecimalSeparator;
+    return 0;
+}
+#endif
 
 #if (_MSC_VER >= 1900)
 

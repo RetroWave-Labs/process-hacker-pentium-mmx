@@ -67,19 +67,19 @@ LRESULT CALLBACK PhpExtendedListViewWndProc(
     _In_ LPARAM lParam
     );
 
-INT PhpExtendedListViewCompareFunc(
+static INT PhpExtendedListViewCompareFunc(
     _In_ LPARAM lParam1,
     _In_ LPARAM lParam2,
     _In_ LPARAM lParamSort
     );
 
-INT PhpExtendedListViewCompareFastFunc(
+static INT PhpExtendedListViewCompareFastFunc(
     _In_ LPARAM lParam1,
     _In_ LPARAM lParam2,
     _In_ LPARAM lParamSort
     );
 
-INT PhpCompareListViewItems(
+static INT PhpCompareListViewItems(
     _In_ PPH_EXTLV_CONTEXT Context,
     _In_ INT X,
     _In_ INT Y,
@@ -89,7 +89,7 @@ INT PhpCompareListViewItems(
     _In_ BOOLEAN EnableDefault
     );
 
-INT PhpDefaultCompareListViewItems(
+static INT PhpDefaultCompareListViewItems(
     _In_ PPH_EXTLV_CONTEXT Context,
     _In_ INT X,
     _In_ INT Y,

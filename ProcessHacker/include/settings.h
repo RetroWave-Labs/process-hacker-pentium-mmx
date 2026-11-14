@@ -222,6 +222,6 @@ EXT ULONG PhCsColorIoWrite;
 EXT ULONG PhCsColorPrivate;
 EXT ULONG PhCsColorPhysical;
 
-#define PH_SET_INTEGER_CACHED_SETTING(Name, Value) (PhSetIntegerSetting(L#Name, PhCs##Name = (Value)))
+#define PH_SET_INTEGER_CACHED_SETTING(Name, Value) (PhSetIntegerSetting(PH_WIDEN(#Name), PhCs##Name = (Value)))
 
 #endif

@@ -56,23 +56,23 @@ typedef struct _THREAD_STACK_ITEM
     PPH_STRING Symbol;
 } THREAD_STACK_ITEM, *PTHREAD_STACK_ITEM;
 
-INT_PTR CALLBACK PhpThreadStackDlgProc(
+static INT_PTR CALLBACK PhpThreadStackDlgProc(
     _In_ HWND hwndDlg,
     _In_ UINT uMsg,
     _In_ WPARAM wParam,
     _In_ LPARAM lParam
     );
 
-VOID PhpFreeThreadStackItem(
+static VOID PhpFreeThreadStackItem(
     _In_ PTHREAD_STACK_ITEM StackItem
     );
 
-NTSTATUS PhpRefreshThreadStack(
+static NTSTATUS PhpRefreshThreadStack(
     _In_ HWND hwnd,
     _In_ PTHREAD_STACK_CONTEXT ThreadStackContext
     );
 
-INT_PTR CALLBACK PhpThreadStackProgressDlgProc(
+static INT_PTR CALLBACK PhpThreadStackProgressDlgProc(
     _In_ HWND hwndDlg,
     _In_ UINT uMsg,
     _In_ WPARAM wParam,

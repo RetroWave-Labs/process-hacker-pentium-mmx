@@ -57,7 +57,9 @@ extern "C" {
 #endif
 
 #include <ntldr.h>
+#ifndef __MINGW32__
 #include <ntexapi.h>
+#endif
 
 #include <ntmmapi.h>
 #include <ntobapi.h>
@@ -67,6 +69,9 @@ extern "C" {
 #include <cfg.h>
 #include <ntdbg.h>
 #include <ntioapi.h>
+#ifdef __MINGW32__
+#include <ntexapi.h>
+#endif
 #include <ntlpcapi.h>
 #include <ntpfapi.h>
 #include <ntpnpapi.h>

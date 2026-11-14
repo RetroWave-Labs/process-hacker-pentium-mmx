@@ -32,8 +32,10 @@
             PhpFormatThousandSeparator = localeBuffer[0];
         }
 
+#ifndef __MINGW32__
         if (PhpFormatDecimalSeparator != '.')
             PhpFormatUserLocale = _create_locale(LC_ALL, "");
+#endif
 
         PhEndInitOnce(&PhpFormatInitOnce);
     }

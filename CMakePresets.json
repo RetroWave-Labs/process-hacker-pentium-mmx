@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "mingw-pentium-mmx",
+      "displayName": "Windows XP / Pentium MMX (MinGW x86)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/cmake-mingw",
+      "toolchainFile": "${sourceDir}/cmake/mingw-pentium-mmx.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "mingw-pentium-mmx",
+      "configurePreset": "mingw-pentium-mmx"
+    }
+  ],
+  "vendor": {
+    "sherpya": {
+      "copyright": "Copyright (C) 2026 Gianluigi Tiesi <sherpya@gmail.com>",
+      "license": "GPL-3.0-or-later"
+    }
+  }
+}
