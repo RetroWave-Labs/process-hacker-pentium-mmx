@@ -59,7 +59,7 @@ add_custom_target(check-pentium-mmx
 
 install(TARGETS ProcessHacker RUNTIME DESTINATION .)
 install(FILES LICENSE.txt COPYRIGHT.txt THIRD-PARTY-NOTICES.txt
-    README.md README.original.md HACKING.md DESTINATION .)
+    README.md README.original.md HACKING.md RELEASING.md DESTINATION .)
 
 set(PH_ISCC "" CACHE FILEPATH "Path to Inno Setup 5.6.1 Unicode ISCC.exe")
 if(PH_ISCC)

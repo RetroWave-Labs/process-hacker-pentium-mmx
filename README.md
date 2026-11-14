@@ -92,6 +92,12 @@ ZIP compression keeps decompression memory low. The application name remains
 remain `Process Hacker 2`. The separate setup AppId is
 `Process_Hacker2_PentiumMMX`.
 
+## GitHub builds and releases
+
+See [manual builds and releases](RELEASING.md) for the Bookworm/Wine
+GitHub Actions workflow, downloadable setup and binary ZIP, draft releases,
+and local testing with `act`.
+
 ## License and credits
 
 Process Hacker is licensed under the GNU GPL, version 3 or later; see

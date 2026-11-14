@@ -50,6 +50,7 @@ Source: {#PH_SOURCE_DIR}\THIRD-PARTY-NOTICES.txt; DestDir: {app}; Flags: ignorev
 Source: {#PH_SOURCE_DIR}\README.md; DestDir: {app}; Flags: ignoreversion
 Source: {#PH_SOURCE_DIR}\README.original.md; DestDir: {app}; Flags: ignoreversion
 Source: {#PH_SOURCE_DIR}\HACKING.md; DestDir: {app}; Flags: ignoreversion
+Source: {#PH_SOURCE_DIR}\RELEASING.md; DestDir: {app}; Flags: ignoreversion
 Source: {#PH_BUILD_DIR}\plugins\*.dll; DestDir: {app}\plugins; Flags: ignoreversion skipifsourcedoesntexist
 
 [Icons]

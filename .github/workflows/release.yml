@@ -1,0 +1,94 @@
+# Copyright (C) 2026 Gianluigi Tiesi <sherpya@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Build Pentium MMX release
+
+on:
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: Create a draft release after a successful build
+        type: boolean
+        default: false
+      tag:
+        description: New release tag, for example v2.39-pentium-mmx-r1 (required for a draft)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Bookworm / MinGW / Wine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8
+    steps:
+      - name: Validate release tag
+        env:
+          CREATE_RELEASE: ${{ inputs.create_release }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          if [[ "$CREATE_RELEASE" == true && ! "$RELEASE_TAG" =~ ^v2\.39-pentium-mmx-r[1-9][0-9]*$ ]]; then
+            echo 'A draft release requires a new tag such as v2.39-pentium-mmx-r1.' >&2
+            exit 1
+          fi
+
+      - name: Install Bookworm build dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          dpkg --add-architecture i386
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates cmake curl gcc-mingw-w64-i686 git innoextract \
+            make ninja-build nodejs python3 wine wine32:i386 wine64 zip
+
+      - name: Check out the selected commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Build, test and package
+        run: bash build/ci/build-pentium-mmx.sh
+
+      - name: Upload downloadable build files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: processhacker-2.39-pentium-mmx
+          path: build/cmake-mingw/dist/*
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Create draft release
+    needs: build
+    if: ${{ inputs.create_release }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Download the tested build files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: processhacker-2.39-pentium-mmx
+          path: build/cmake-mingw/dist
+
+      - name: Create a draft for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: bash build/ci/create-draft-release.sh
