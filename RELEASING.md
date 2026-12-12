@@ -20,6 +20,11 @@ their commit SHAs. Debian's Bookworm package repositories
 provide package updates; installed package versions are recorded in `build-info.txt`.
 This fixes the toolchain family rather than promising byte-identical rebuilds.
 
+Before compiling, the build resolves the checked-out Git commit and, on GitHub,
+checks it against `GITHUB_SHA`. Git trusts only the current checkout for that
+query, so differing runner/container UIDs do not prevent source identification.
+A failed query stops the build rather than producing empty commit metadata.
+
 The unmodified Inno Setup 5.6.1 Unicode installer is included in
 [`third_party/innosetup`](third_party/innosetup/README.md) and checked against
 its SHA-256 before extraction. CI does not download Inno Setup. Wine runs

@@ -18,9 +18,15 @@ dist_dir="$PWD/build/cmake-mingw/dist"
     cd "$dist_dir"
     sha256sum --check SHA256SUMS
 )
-if ! head -n 1 "$dist_dir/build-info.txt" | \
-    diff - <(printf 'Source commit: %s\n' "$GITHUB_SHA"); then
-    echo 'The downloaded binaries do not match the selected source commit.' >&2
+source_commit_line="$(head -n 1 "$dist_dir/build-info.txt")"
+source_commit="${source_commit_line#Source commit: }"
+if [[ "$source_commit_line" != 'Source commit: '* || -z "$source_commit" ]]; then
+    echo 'build-info.txt has no source commit; rebuild the artifact before releasing it.' >&2
+    exit 1
+fi
+if [[ "$source_commit" != "$GITHUB_SHA" ]]; then
+    printf 'The downloaded binaries were built from %s; the selected source commit is %s.\n' \
+        "$source_commit" "$GITHUB_SHA" >&2
     exit 1
 fi
 

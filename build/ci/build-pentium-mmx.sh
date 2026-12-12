@@ -5,6 +5,15 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
+# Container checkouts may belong to the host runner's UID. Trust only this
+# checkout for this command, and fail before compiling if Git cannot read HEAD.
+source_commit="$(git -c "safe.directory=$PWD" rev-parse --verify 'HEAD^{commit}')"
+if [[ -n "${GITHUB_SHA:-}" && "$source_commit" != "$GITHUB_SHA" ]]; then
+    printf 'Source checkout commit %s does not match GITHUB_SHA %s.\n' \
+        "$source_commit" "$GITHUB_SHA" >&2
+    exit 1
+fi
+
 # ISCC and the console tests work without an X server, including on a fresh prefix.
 unset DISPLAY WAYLAND_DISPLAY
 export WINEDEBUG=-all
@@ -58,7 +67,7 @@ for file in "$package_dir/stage/"*; do
 done
 
 {
-    printf 'Source commit: %s\n' "$(git rev-parse HEAD)"
+    printf 'Source commit: %s\n' "$source_commit"
     printf 'Target: Windows XP x86 / Pentium MMX / x87 / no SSE or SSE2\n'
     printf 'Installer compiler: Inno Setup 5.6.1 Unicode\n\n'
     cat /etc/os-release
