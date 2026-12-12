@@ -105,7 +105,7 @@ remain `Process Hacker 2`. The separate setup AppId is
 ## GitHub builds and releases
 
 See [manual builds and releases](RELEASING.md) for the Bookworm/Wine
-GitHub Actions workflow, downloadable setup and binary ZIP, draft releases,
+GitHub Actions workflow, downloadable setup, draft releases,
 and local testing with `act`. The job container includes Node.js 24 for the
 workflow's JavaScript actions; the Windows application still uses Bookworm's
 MinGW GCC 12 toolchain.

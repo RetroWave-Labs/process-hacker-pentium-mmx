@@ -44,7 +44,6 @@ cat > "$notes" <<'EOF'
 Process Hacker 2.39 for Windows XP x86 and Pentium MMX processors.
 
 - `processhacker-2.39-pentium-mmx-setup.exe`: Inno Setup installer.
-- `processhacker-2.39-pentium-mmx-bin.zip`: application and documentation.
 - `SHA256SUMS`: checksums for the downloads.
 - `build-info.txt`: source commit and toolchain versions.
 
@@ -56,7 +55,6 @@ printf '\nSource commit: https://github.com/%s/commit/%s\n' \
     "$GH_REPO" "$GITHUB_SHA" >> "$notes"
 gh release create "$RELEASE_TAG" \
     "$dist_dir/processhacker-2.39-pentium-mmx-setup.exe" \
-    "$dist_dir/processhacker-2.39-pentium-mmx-bin.zip" \
     "$dist_dir/SHA256SUMS" "$dist_dir/build-info.txt" \
     --repo "$GH_REPO" --target "$GITHUB_SHA" --draft \
     --title "Process Hacker 2.39 Pentium MMX ($RELEASE_TAG)" \

@@ -13,7 +13,7 @@ before GitHub offers **Run workflow**.
 The build job uses a digest-pinned Node.js 24 container based on Debian Bookworm
 on an Ubuntu runner.
 It installs Bookworm's MinGW GCC 12 toolchain, CMake, Ninja, Python, GNU make,
-Wine with 32-bit support, innoextract and ZIP. Node.js 24 is included in the
+Wine with 32-bit support and innoextract. Node.js 24 is included in the
 container for JavaScript actions under `act`. Checkout v7.0.1, upload-artifact
 v6.0.0 and download-artifact v7.0.0 use the Node.js 24 runtime and are pinned to
 their commit SHAs. Debian's Bookworm package repositories
@@ -45,7 +45,7 @@ in CI; the optional export audit is available locally with `PH_XP_DLL_DIR`.
 4. Start the run and wait for it to succeed.
 5. Download `processhacker-2.39-pentium-mmx` from the run's **Artifacts** section.
 
-The artifact contains the setup, binary ZIP, `SHA256SUMS` and `build-info.txt`.
+The artifact contains the setup, `SHA256SUMS` and `build-info.txt`.
 Actions artifacts require a GitHub login to download and expire according to the
 repository's retention settings (90 days by default).
 
@@ -55,7 +55,7 @@ repository's retention settings (90 days by default).
 2. Enter an unused tag such as `v2.39-pentium-mmx-r1`; increment the revision for
    subsequent builds. The release script refuses to reuse an existing tag.
 3. After the build succeeds, the release job downloads that exact artifact,
-   checks its hashes and source commit, and creates a draft with the four files.
+   checks its hashes and source commit, and creates a draft with the three files.
 4. Open **Releases**, review the draft and its files, edit the notes if needed,
    and click **Publish release**.
 

@@ -48,7 +48,7 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends \
             ca-certificates cmake gcc-mingw-w64-i686 git innoextract \
-            make ninja-build python3 wine wine32:i386 wine64 zip
+            make ninja-build python3 wine wine32:i386 wine64
           node --version
 
       - name: Check out the selected commit
@@ -63,7 +63,10 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: processhacker-2.39-pentium-mmx
-          path: build/cmake-mingw/dist/*
+          path: |
+            build/cmake-mingw/dist/processhacker-2.39-pentium-mmx-setup.exe
+            build/cmake-mingw/dist/SHA256SUMS
+            build/cmake-mingw/dist/build-info.txt
           if-no-files-found: error
           compression-level: 0
 

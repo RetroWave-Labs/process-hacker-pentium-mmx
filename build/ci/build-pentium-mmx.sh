@@ -51,13 +51,10 @@ cmake --build "$build_dir" --target installer
 
 package_dir="$(mktemp -d "$build_dir/package.XXXXXX")"
 trap 'rm -rf "$package_dir"' EXIT
+# Remove the obsolete binary archive when reusing an existing build directory.
+rm -f "$dist_dir/$package_name-bin.zip"
 cmake --install "$build_dir" --prefix "$package_dir/stage"
 cp "$build_dir/installer/$package_name-setup.exe" "$dist_dir/"
-(
-    cd "$package_dir/stage"
-    zip -9 "$package_dir/$package_name-bin.zip" ./*
-)
-mv "$package_dir/$package_name-bin.zip" "$dist_dir/"
 
 # Check what will actually be distributed, rather than only the build tree.
 innoextract --silent --output-dir "$package_dir/extracted" \
@@ -81,6 +78,6 @@ done
 } > "$dist_dir/build-info.txt"
 (
     cd "$dist_dir"
-    sha256sum "$package_name-setup.exe" "$package_name-bin.zip" build-info.txt > SHA256SUMS
+    sha256sum "$package_name-setup.exe" build-info.txt > SHA256SUMS
 )
 printf '\nRelease files: %s\n' "$dist_dir"
