@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:
-      image: debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8
+      image: node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
     steps:
       - name: Validate release tag
         env:
@@ -47,11 +47,12 @@ jobs:
           dpkg --add-architecture i386
           apt-get update
           apt-get install -y --no-install-recommends \
-            ca-certificates cmake curl gcc-mingw-w64-i686 git innoextract \
-            make ninja-build nodejs python3 wine wine32:i386 wine64 zip
+            ca-certificates cmake gcc-mingw-w64-i686 git innoextract \
+            make ninja-build python3 wine wine32:i386 wine64 zip
+          node --version
 
       - name: Check out the selected commit
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -59,7 +60,7 @@ jobs:
         run: bash build/ci/build-pentium-mmx.sh
 
       - name: Upload downloadable build files
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: processhacker-2.39-pentium-mmx
           path: build/cmake-mingw/dist/*
@@ -76,12 +77,12 @@ jobs:
       contents: write
     steps:
       - name: Check out the selected commit
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Download the tested build files
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: processhacker-2.39-pentium-mmx
           path: build/cmake-mingw/dist

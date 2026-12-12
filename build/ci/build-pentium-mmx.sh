@@ -19,17 +19,13 @@ esac
 
 build_dir="$PWD/build/cmake-mingw"
 tools_dir="$build_dir/tools"
-inno_installer="$tools_dir/innosetup-5.6.1-unicode.exe"
+inno_installer="$PWD/third_party/innosetup/innosetup-5.6.1-unicode.exe"
 inno_dir="$tools_dir/inno-5.6.1"
 dist_dir="$build_dir/dist"
 package_name=processhacker-2.39-pentium-mmx
 mkdir -p "$tools_dir" "$dist_dir"
 
-if [[ ! -f "$inno_installer" ]]; then
-    curl --fail --location --retry 3 \
-        --output "$inno_installer" \
-        https://files.jrsoftware.org/is/5/innosetup-5.6.1-unicode.exe
-fi
+# Use the vendored, unmodified installer rather than downloading it during CI.
 printf '%s  %s\n' \
     27d49e9bc769e9d1b214c153011978db90dc01c2acd1ddcd9ed7b3fe3b96b538 \
     "$inno_installer" | sha256sum --check

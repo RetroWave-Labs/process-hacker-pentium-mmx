@@ -22,7 +22,11 @@ XP SP3 is the reference system used for the import audit.
 CMake builds the main application, phlib and two test executables. Plugins,
 auxiliary tools and the kernel driver retain their original project files.
 The 2.39 KProcessHacker driver requires Windows 7 or later; the XP application
-runs without it. Prebuilt plugins require their own CPU and API checks.
+runs without it, as in upstream 2.39. Normal monitoring and process operations
+allowed by Windows permissions remain available. Driver-assisted access to
+otherwise inaccessible processes/threads/tokens, kernel stack traces, remote
+handle attribute changes and kernel-memory-backed pool limits are unavailable.
+Prebuilt plugins require their own CPU and API checks.
 
 ## Cross build
 
@@ -74,18 +78,24 @@ ctest --test-dir build/cmake-mingw --output-on-failure
 Use **Inno Setup 5.6.1 Unicode**, the
 [last release supporting XP](https://jrsoftware.org/isdl-old.php).
 The [official installer](https://files.jrsoftware.org/is/5/innosetup-5.6.1-unicode.exe)
-has SHA-256:
+is included unchanged in
+[`third_party/innosetup`](third_party/innosetup/README.md), so CI does not need
+to download it. Its SHA-256 is checked before extraction:
 
 ```text
 27d49e9bc769e9d1b214c153011978db90dc01c2acd1ddcd9ed7b3fe3b96b538
 ```
 
 ```sh
-cmake --preset mingw-pentium-mmx -DPH_ISCC=/path/to/Inno/ISCC.exe
+innoextract --output-dir build/cmake-mingw/tools/inno-5.6.1 \
+  third_party/innosetup/innosetup-5.6.1-unicode.exe
+cmake --preset mingw-pentium-mmx \
+  -DPH_ISCC="$PWD/build/cmake-mingw/tools/inno-5.6.1/app/ISCC.exe"
 cmake --build build/cmake-mingw --target installer
 ```
 
-On Linux this invokes ISCC through Wine. The output is
+On Linux this requires `innoextract` and Wine and invokes ISCC without a display
+or Xvfb. The output is
 `build/cmake-mingw/installer/processhacker-2.39-pentium-mmx-setup.exe`.
 ZIP compression keeps decompression memory low. The application name remains
 `Process Hacker`; the default installation directory and Start Menu group
@@ -96,7 +106,9 @@ remain `Process Hacker 2`. The separate setup AppId is
 
 See [manual builds and releases](RELEASING.md) for the Bookworm/Wine
 GitHub Actions workflow, downloadable setup and binary ZIP, draft releases,
-and local testing with `act`.
+and local testing with `act`. The job container includes Node.js 24 for the
+workflow's JavaScript actions; the Windows application still uses Bookworm's
+MinGW GCC 12 toolchain.
 
 ## License and credits
 
